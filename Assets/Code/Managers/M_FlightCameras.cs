@@ -137,8 +137,7 @@ public class M_FlightCameras : Singleton<M_FlightCameras>
         {
             CurrentActiveCameraIndex = 3;
         }
-        
-        if (CurrentActiveCameraIndex == 3)
+        else
         {
             CurrentActiveCameraIndex = 0;
         }

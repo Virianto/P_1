@@ -93,13 +93,13 @@ public class B_HoveringRing : MonoBehaviour
 
             else if (ringType == RingType.life)
             {
-                player.ModifyLife(-10);
-                M_FlightCameras.Instance.ChangeCamera(1);
+                player.ModifyLife(10);
+                //M_FlightCameras.Instance.ChangeCamera(1);
             }
 
             else if (ringType == RingType.time)
             {
-                M_FlightSimulator.Instance.ModifyTime(10);
+                M_FlightSimulator.Instance.ModifyTime(30);
             }
 
             ringsManager.FinishRingLifeCycle(this);

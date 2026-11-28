@@ -34,6 +34,8 @@ public class M_FlyingEnemies : MonoBehaviour
 
     int currentEnemiesInScene = 0;
 
+    B_FlyingEnemy enemy;
+
     #endregion
 
 

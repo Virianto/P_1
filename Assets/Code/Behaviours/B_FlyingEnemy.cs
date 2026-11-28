@@ -14,8 +14,10 @@ public class B_FlyingEnemy : MonoBehaviour
 
     B_PlayerPlane player;
 
-    public float minLifeTime = 20;
-    public float maxLifeTime = 30;
+    public ParticleSystem explosion;
+
+    public float minLifeTime = 50;
+    public float maxLifeTime = 100;
 
     public float maxLifePoints = 10;
 
@@ -23,7 +25,7 @@ public class B_FlyingEnemy : MonoBehaviour
 
     [SerializeField]
     [Range(1, 50)]
-    public float speed = 5;
+    public float speed = 25;
 
     [SerializeField]
     [Range(10, 1000)]
@@ -113,6 +115,8 @@ public class B_FlyingEnemy : MonoBehaviour
 
         if (currentLifePoints <= 0)
         {
+            explosion.transform.SetParent(null);
+            explosion.Play();
             myManager.FinishFlyingEnemyLifeCycle(this);
         }
     }
@@ -137,7 +141,7 @@ public class B_FlyingEnemy : MonoBehaviour
 
         if (player != null)
         {
-                player.ModifyLife(-10);
+                player.ModifyLife(-25);
                 M_FlightCameras.Instance.ChangeCamera(1);
         }
         myManager.FinishFlyingEnemyLifeCycle(this);

@@ -37,6 +37,9 @@ public class B_PlayerPlane : MonoBehaviour
     [SerializeField]
     ParticleSystem speedParticlesRight;
 
+    [SerializeField]
+    ParticleSystem healthParticles;
+
     //[SerializeField]
     //KeyCode vNegativeTilKey = KeyCode.W;
 
@@ -144,6 +147,22 @@ public class B_PlayerPlane : MonoBehaviour
     {
         currentLifePoints += amount;
         M_FlightSimulator.Instance.PlayerLifeChanged(currentLifePoints / maxLifePoints);
+        StartCoroutine(HealthParticles(2));
+    }
+
+    IEnumerator HealthParticles(float duration)
+    {
+        // Activamos el sistema de partículas
+        healthParticles.Play();
+
+        // Obtenemos los módulos de emisión de las partículas
+        var emissionHealth = speedParticlesLeft.emission;
+
+        // Detenemos la emisión tras el tiempo deseado
+        yield return new WaitForSeconds(duration);
+
+        // Desactivamos el sistema de partículas
+        healthParticles.Stop();
     }
 
     #endregion

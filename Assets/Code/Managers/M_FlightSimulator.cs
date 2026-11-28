@@ -30,8 +30,8 @@ public class M_FlightSimulator : Singleton<M_FlightSimulator>
     B_HoveringRing ring;
 
     [SerializeField]
-    [Range(1, 60)]
-    float gameTimeLeft = 60;
+    [Range(1, 600)]
+    float gameTimeLeft = 600;
 
     #endregion
 

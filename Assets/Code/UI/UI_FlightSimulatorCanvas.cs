@@ -73,7 +73,7 @@ public class UI_FlightSimulatorCanvas : MonoBehaviour
 
         // Cambiamos el tamaño del texto
         Vector3 originalScale = playerPointsText.transform.localScale;
-        playerPointsText.transform.localScale = originalScale * 2;
+        playerPointsText.transform.localScale = originalScale * 1.5f;
 
         // Esperamos un tiempo
         yield return new WaitForSeconds(2);
@@ -98,7 +98,7 @@ public class UI_FlightSimulatorCanvas : MonoBehaviour
 
         // Cambiamos el tamaño del texto
         Vector3 originalScale = playerSpeedText.transform.localScale;
-        playerSpeedText.transform.localScale = originalScale * 2;
+        playerSpeedText.transform.localScale = originalScale * 1.5f;
 
         // Esperamos un tiempo
         yield return new WaitForSeconds(2);
