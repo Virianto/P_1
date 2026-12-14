@@ -54,16 +54,22 @@ public class M_Animation : MonoBehaviour
         for (int i = 0; i < pathPointsList.Count; ++i) 
         {
             // Pongo una animación de movimiento en la secuencia
-            cubeAnimationSequence.Append(
-                animatedCube.transform.DOMove(pathPointsList[i].position, animTime));
+            cubeAnimationSequence.Append(animatedCube.transform.DOMove(pathPointsList[i].position, animTime));
 
             // Pongo una animación de color en la secuencia
             cubeAnimationSequence.Append(cubeMaterial.DOColor(colorsList[i], animTime));
-        }       
+        }
+
+        cubeAnimationSequence.AppendCallback(ModifyIndex);
 
         cubeAnimationSequence.Play();
 
         //cubeAnimationSequence.onComplete += cubeAnimationSequence.PlayBackwards;
+    }
+
+    void ModifyIndex()
+    {
+        Debug.Log("Hola");
     }
 
     //void Start()
