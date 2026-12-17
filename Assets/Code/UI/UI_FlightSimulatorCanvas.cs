@@ -122,8 +122,10 @@ public class UI_FlightSimulatorCanvas : MonoBehaviour
 
     IEnumerator LifeEffect()
     {
-        // Cambiamos el tamaño de la imagen
+        // Guardamos el tamaño original de la imagen
         Vector3 originalScale = playerLifeImage.transform.localScale;
+
+        // Cambiamos el tamaño de la imagen
         playerLifeImage.transform.localScale = originalScale * 1.5f;
 
         // Esperamos un tiempo
